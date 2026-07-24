@@ -1,3 +1,5 @@
+## (Stable Release)
+
 # EvolvusOS-26-Backend
 
 A Python-based weather data integration backend that fetches and processes real-time weather information from the Open-Meteo API.

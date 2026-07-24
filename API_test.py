@@ -1,4 +1,4 @@
-# From Open-Meteo Docs
+# Latest Stable Release
 
 import openmeteo_requests
 
