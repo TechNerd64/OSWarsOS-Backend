@@ -1,4 +1,4 @@
-# Unstable Branch be careful running code as things may/will likely break
+# Latest Stable Release
 
 # Weather API
 import openmeteo_requests
