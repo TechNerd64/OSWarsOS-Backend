@@ -15,8 +15,8 @@ openmeteo = openmeteo_requests.Client(session = retry_session)
 # The order of variables in hourly or daily is important to assign them correctly below
 url = "https://api.open-meteo.com/v1/forecast"
 params = {
-	"latitude": 30.6649,
-	"longitude": -97.9225,
+	"latitude": 41.881832,
+	"longitude": -87.623177,
 	"current": ["temperature_2m", "is_day", "precipitation"],
 	"timezone": "America/Chicago",
 	"wind_speed_unit": "mph",
