@@ -1,4 +1,4 @@
-# Latest Stable Release
+# Wikipedia Testing Branch
 
 import openmeteo_requests
 
@@ -42,3 +42,5 @@ print(f"\nCurrent time: {current.Time()}")
 print(f"Current temperature_2m: {current_temperature_2m}")
 print(f"Current is_day: {current_is_day}")
 print(f"Current precipitation: {current_precipitation}")
+
+
