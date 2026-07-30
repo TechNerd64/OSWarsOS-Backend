@@ -1,10 +1,16 @@
 # Wikipedia Testing Branch
 
+# Weather API
 import openmeteo_requests
-
 import pandas as pd
 import requests_cache
 from retry_requests import retry
+
+# Location Conversion
+from geopy.geocoders import Nominatim
+geolocator = Nominatim(user_agent="evolvusos_weather_backend")
+city = input("Please enter city to fetch data (Ex. Austin, Texas; London, England; San Fransisco, California):\n")
+location = geolocator.geocode(city)
 
 # Setup the Open-Meteo API client with cache and retry on error
 cache_session = requests_cache.CachedSession('.cache', expire_after = 3600)
@@ -15,10 +21,10 @@ openmeteo = openmeteo_requests.Client(session = retry_session)
 # The order of variables in hourly or daily is important to assign them correctly below
 url = "https://api.open-meteo.com/v1/forecast"
 params = {
-	"latitude": 41.881832,
-	"longitude": -87.623177,
+	"latitude": location.latitude,
+	"longitude": location.longitude,
 	"current": ["temperature_2m", "is_day", "precipitation"],
-	"timezone": "America/Chicago",
+	"timezone": "auto",
 	"wind_speed_unit": "mph",
 	"temperature_unit": "fahrenheit",
 	"precipitation_unit": "inch",
@@ -27,6 +33,7 @@ responses = openmeteo.weather_api(url, params = params)
 
 # Process first location. Add a for-loop for multiple locations or weather models
 response = responses[0]
+print(location.address)
 print(f"Coordinates: {response.Latitude()}°N {response.Longitude()}°E")
 print(f"Elevation: {response.Elevation()} m asl")
 print(f"Timezone: {response.Timezone()}{response.TimezoneAbbreviation()}")
@@ -42,5 +49,3 @@ print(f"\nCurrent time: {current.Time()}")
 print(f"Current temperature_2m: {current_temperature_2m}")
 print(f"Current is_day: {current_is_day}")
 print(f"Current precipitation: {current_precipitation}")
-
-
