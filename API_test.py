@@ -2,9 +2,32 @@
 
 # Overall Imports
 import math
+import sys
 
 # Wikipedia Integration
+import wikipediaapi
+wiki = wikipediaapi.Wikipedia(
+    user_agent="EvolvusOS-26 (evolvusos@gmail.com)",
+    language = "en"
+)
+# TextRank
+from sumy.parsers.plaintext import PlaintextParser
+from sumy.nlp.tokenizers import Tokenizer
+from sumy.summarizers.text_rank import TextRankSummarizer
+import nltk
 
+try:
+    nltk.data.find("tokenizers/punkt")
+except LookupError:
+    nltk.download("punkt")
+
+try:
+    nltk.data.find("tokenizers/punkt_tab")
+except LookupError:
+    nltk.download("punkt_tab")
+
+# START of multi-line comment
+'''
 # Weather API
 import openmeteo_requests
 import pandas as pd
@@ -54,3 +77,27 @@ print(f"\nCurrent time: {current.Time()}")
 print(f"Current temperature_2m: {math.ceil(current_temperature_2m)}")
 print(f"Current is_day: {current_is_day}")
 print(f"Current precipitation: {current_precipitation}")
+
+# END of multi-line Comment
+'''
+
+# Wikipedia-Test
+
+search_page = input("Search for a page regarding?: ")
+page = wiki.page(search_page)
+
+if page.exists():
+   text = page.summary 
+else:
+	print("Page unknown - no page found :[")
+	##Temporary until if statement is added to stop code running
+	sys.exit(1) 
+
+try:
+	parser = PlaintextParser.from_string(text, Tokenizer("english"))
+	summarizer = TextRankSummarizer()
+
+	for final_text in summarizer(parser.document, 3):
+	   print(final_text)
+except:
+	print(text)

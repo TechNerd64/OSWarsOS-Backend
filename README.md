@@ -19,3 +19,4 @@ EvolvusOS-26-Backend is the core backend service for EvolvusOS 26, providing a m
   - `geopy` — Geolocation utilities
   - `numpy` — Numerical computing
   - `wikipedia-api` - Wikipedia's actively-maintained python package
+  - `sumy` - TextRank Summarization
