@@ -1,6 +1,9 @@
 # Weather API
+
+#Overall Imports
+import math
+
 import openmeteo_requests
-import pandas as pd
 import requests_cache
 from retry_requests import retry
 
@@ -14,11 +17,16 @@ retry_session = retry(cache_session, retries = 5, backoff_factor = 0.2)
 openmeteo = openmeteo_requests.Client(session = retry_session)
 
 def get_weather(city):
+    # API address:
+    url = "https://api.open-meteo.com/v1/forecast"
+    
     location = geolocator.geocode(city)
+    # Sanity check :)
+    if location is None:
+        return None
 
     # Make sure all required weather variables are listed here
     # The order of variables in hourly or daily is important to assign them correctly below
-    url = "https://api.open-meteo.com/v1/forecast"
     params = {
 	"latitude": location.latitude,
 	"longitude": location.longitude,
@@ -29,6 +37,14 @@ def get_weather(city):
 	"precipitation_unit": "inch",
     }
     responses = openmeteo.weather_api(url, params = params)
+
+    response = responses[0]
+    
+    current = response.Current()
+    current_temperature_2m = math.ceil(current.Variables(0).Value())
+    current_is_day = current.Variables(1).Value()
+    current_precipitation = current.Variables(2).Value()
+
 
     return {
     "address": location.address,
