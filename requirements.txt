@@ -2,6 +2,6 @@ openmeteo-requests
 requests-cache 
 retry-requests 
 numpy 
-pandas
+geopy
 wikipedia-api
 sumy
