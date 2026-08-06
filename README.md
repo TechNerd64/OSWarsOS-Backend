@@ -13,8 +13,8 @@ EvolvusOS-26-Backend provides a foundation for weather data retrieval and analys
 - **Language:** Python 3.x
 - **Core Dependencies:**
   - `openmeteo-requests` — Open-Meteo weather API client
-  - `pandas` — Data manipulation and analysis
   - `requests-cache` — HTTP response caching
   - `retry-requests` — Resilient HTTP retry logic
   - `geopy` — Geolocation utilities
   - `numpy` — Numerical computing
+  - `math` — its for well... math
