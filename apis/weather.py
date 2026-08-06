@@ -30,7 +30,7 @@ def get_weather(city):
     params = {
 	"latitude": location.latitude,
 	"longitude": location.longitude,
-	"current": ["temperature_2m", "precipitation"],
+	"current": ["temperature_2m", "precipitation", "weather_code"],
 	"timezone": "auto",
 	"wind_speed_unit": "mph",
 	"temperature_unit": "fahrenheit",
@@ -42,11 +42,11 @@ def get_weather(city):
     
     current = response.Current()
     current_temperature_2m = math.ceil(current.Variables(0).Value())
-    current_precipitation = current.Variables(2).Value()
+    current_precipitation = current.Variables(1).Value()
 
 
     return {
     "address": location.address,
     "temp": current_temperature_2m,
-    "precipitation": current_precipitation,
+    "precip": current_precipitation,
     }
