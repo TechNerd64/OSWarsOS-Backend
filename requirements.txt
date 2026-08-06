@@ -3,3 +3,5 @@ requests-cache
 retry-requests 
 numpy 
 geopy
+wikipedia-api
+sumy
