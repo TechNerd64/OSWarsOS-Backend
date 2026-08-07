@@ -23,14 +23,18 @@ try:
 except LookupError:
     nltk.download("punkt_tab")
 
+# Allowlist Moderation
+from moderation.categories import category_check
 
-# Wikipedia-Test
 
 def get_wiki(topic, sentences=3):
     page = wiki.page(topic)
 
     if not page.exists():
         return None
+
+    if not category_check(page):
+        return "Flagged"
 
     text = page.summary
 
