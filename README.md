@@ -1,4 +1,4 @@
-## (Stabke Branch)
+## (Stable Branch)
 
 # EvolvusOS-26-Backend
 
