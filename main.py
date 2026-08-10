@@ -18,6 +18,6 @@ wiki_summary = get_wiki(page, 3)
 if wiki_summary is None:
     print("No Wikipedia page found for the topic: " + page)
 elif wiki_summary == "Flagged":
-    print("The Wikipedia page for the topic: " + page + " is flagged due to disallowed categories.")
+    print("The Wikipedia page for the topic: '" + page + "' is flagged due to disallowed categories.")
 else: 
     print(wiki_summary)

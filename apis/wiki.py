@@ -33,6 +33,9 @@ def get_wiki(topic, sentences=3):
     if not page.exists():
         return None
 
+    if is_disambiguation(page):
+        return "Disambiguation page. Please provide a more specific topic."
+
     if not category_check(page):
         return "Flagged"
 
@@ -51,3 +54,10 @@ def get_wiki(topic, sentences=3):
 
     except Exception:
         return text
+
+def is_disambiguation(page):
+    for category in page.categories:
+        if "disambiguation" in category.lower():
+            return True
+
+    return False
