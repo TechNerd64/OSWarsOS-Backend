@@ -18,9 +18,10 @@ def ping():
     return "pong from backend"
 
 @client.request
-def weather():
+def weather(city):
     print("Weather request recieved successfully!")
-    weather = get_weather("Dallas, Texas") # Replace "New York" with the desired city
+    print("Fetching weather for " + city)
+    weather = get_weather(city)
     return weather["temp"]
 
 @client.event
@@ -34,13 +35,10 @@ from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
 
-## city = "User Input from scratchattach"
-"""
-Runs on dictionary with keys: address, temp, precip
-"""
+## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
 ##weather = get_weather(city)
 
-## page = "User Input from scratchattach"
+## page = "User Input from scratchattach"  get_wiki(page, 3) returns a summary of the Wikipedia page for the given topic, with a maximum of 3 sentences. If the page is flagged due to disallowed categories, it returns "Flagged". If no page is found, it returns None.
 """
 wiki_summary = get_wiki(page, 3)
 if wiki_summary is None:
