@@ -10,25 +10,51 @@ sa_username = os.getenv("USERNAME")
 # ScratchAttach
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
-cloud = session.connect_cloud("1368120581") ## Project ID of Test project
-client = cloud.requests()
-@client.request
+# SCratch Client
+scratch_cloud = session.connect_cloud("1368120581") ## Project ID of Test project
+scratch_client = scratch_cloud.requests()
+#TuroboWarp Client
+turbowarp_cloud = session.connect_tw_cloud("1368120581") ## Project ID of Test project
+turbowarp_client = turbowarp_cloud.requests()
+
+
+
+@scratch_client.request
 def ping():
     print("Pinged request recieved successfully!")
     return "pong from backend"
 
-@client.request
-def weather(city):
+@turbowarp_client.request
+def ping():
+    print("Pinged request recieved successfully!")
+    return "pong from backend"
+
+@scratch_client.request
+def weather_temp(city):
     print("Weather request recieved successfully!")
     print("Fetching weather for " + city)
     weather = get_weather(city)
+    print("Successfully fetched weather for " + city )
     return weather["temp"]
 
-@client.event
+@turbowarp_client.request
+def weather_temp(city):
+    print("Weather request recieved successfully!")
+    print("Fetching weather for " + city)
+    weather = get_weather(city)
+    print("Successfully fetched weather for " + city )
+    return weather["temp"]
+
+@scratch_client.event
 def on_ready():
     print("Backend handler is ready to receive requests!")
 
-client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
+@turbowarp_client.event
+def on_ready():
+    print("Backend handler is ready to receive requests!")
+
+scratch_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
+turbowarp_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 
 #WeatherAPI
 from apis.weather import get_weather
