@@ -1,0 +1,49 @@
+services:
+  evolvusos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: evolvusos
+
+    # Automatically restart if the backend crashes
+    restart: unless-stopped
+
+    # Allow Portainer Console access
+    stdin_open: true
+    tty: true
+
+    # Portainer/Docker secrets
+    secrets:
+      - scratch_username
+      - scratch_session_id
+
+    environment:
+      TZ: America/Chicago
+      PYTHONUNBUFFERED: "1"
+      NLTK_DATA: /venv/nltk_data
+
+    # Resource limits
+    mem_limit: 512m
+    cpus: "1.0"
+    pids_limit: 100
+
+    # Security hardening
+    security_opt:
+      - no-new-privileges:true
+
+    # Prevent logs from growing indefinitely
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+
+# These secrets are created/managed separately in Portainer
+secrets:
+  scratch_username:
+    external: true
+
+  scratch_session_id:
+    external: true
