@@ -52,4 +52,4 @@ RUN useradd --create-home --uid 1000 evolvus && \
 USER evolvus
 
 # Start EvolvusOS
-CMD ["python", "backend/server.py"]
+CMD ["python", "backend/main.py"]

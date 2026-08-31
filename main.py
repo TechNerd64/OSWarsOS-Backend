@@ -2,10 +2,9 @@
 
 # General Imports
 import os
-from dotenv import load_dotenv
-load_dotenv()
-session_id = os.getenv("SESSION_ID")
-sa_username = os.getenv("USERNAME")
+
+session_id = os.environ["SCRATCH_SESSION_ID"]
+sa_username = os.environ["SCRATCH_USERNAME"]
 
 # ScratchAttach
 import scratchattach as sa

@@ -22,6 +22,8 @@ services:
       TZ: America/Chicago
       PYTHONUNBUFFERED: "1"
       NLTK_DATA: /venv/nltk_data
+      SCRATCH_USERNAME: ${SCRATCH_USERNAME}
+      SCRATCH_SESSION_ID: ${SCRATCH_SESSION_ID}
 
     # Resource limits
     mem_limit: 512m
@@ -38,12 +40,3 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-
-
-# These secrets are created/managed separately in Portainer
-secrets:
-  scratch_username:
-    external: true
-
-  scratch_session_id:
-    external: true
