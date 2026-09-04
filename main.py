@@ -5,15 +5,16 @@ import os
 
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
+project_id = os.environ["PROJECT_ID"]
 
 # ScratchAttach
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
 # SCratch Client
-scratch_cloud = session.connect_cloud("1368120581") ## Project ID of Test project
+scratch_cloud = session.connect_cloud(project_id) ## Project ID of Test project
 scratch_client = scratch_cloud.requests()
 #TuroboWarp Client
-turbowarp_cloud = session.connect_tw_cloud("1368120581") ## Project ID of Test project
+turbowarp_cloud = session.connect_tw_cloud(project_id) ## Project ID of Test project
 turbowarp_client = turbowarp_cloud.requests()
 
 
