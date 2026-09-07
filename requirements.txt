@@ -8,3 +8,6 @@ sumy
 nltk
 pathlib
 scratchattach
+requests
+io
+image
