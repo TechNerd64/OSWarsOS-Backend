@@ -10,4 +10,4 @@ pathlib
 scratchattach
 requests
 io
-image
+PIL
