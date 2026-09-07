@@ -60,6 +60,8 @@ turbowarp_client.start(thread=True) # thread=True is an optional argument. It ma
 from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
+#PFPLoadingApi
+from apis.PFP_Loader import getPfp
 
 ## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
 ##weather = get_weather(city)
