@@ -3,6 +3,13 @@
 # General Imports
 import os
 
+# Cross-File Functions
+#WeatherAPI
+from apis.weather import get_weather
+#WikipediaAPI
+from apis.wiki import get_wiki
+
+
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
 

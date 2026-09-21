@@ -1,6 +1,21 @@
 from database.database import get_connection
 from datetime import datetime
 
+def check_username(username):
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT 1 FROM users WHERE username = ? LIMIT 1",
+        (username,)
+    )
+
+    exists = cursor.fetchone() is not None
+
+    connection.close()
+
+    return exists
+
 def create_account(username, password_hash):
     connection = get_connection()
     cursor = connection.cursor()
