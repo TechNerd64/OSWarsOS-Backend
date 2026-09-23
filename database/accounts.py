@@ -70,4 +70,8 @@ def get_password_hash(username):
     finally:
         connection.close()
 
+def compare_hashes(username, scratch_hash):
+        stored_hash = get_password_hash(username)
+        return stored_hash == scratch_hash
+
         
