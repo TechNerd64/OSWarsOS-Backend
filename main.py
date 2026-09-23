@@ -18,15 +18,15 @@ sa_username = os.environ["SCRATCH_USERNAME"]
 # ScratchAttach
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
-# SCratch Client
+# Scratch Client
 scratch_cloud = session.connect_cloud("1368120581") ## Project ID of Test project
 scratch_client = scratch_cloud.requests()
-#TuroboWarp Client
+#TurboWarp Client
 turbowarp_cloud = session.connect_tw_cloud("1368120581") ## Project ID of Test project
 turbowarp_client = turbowarp_cloud.requests()
 
 
-
+## Ping/Pong Requests
 @scratch_client.request
 def ping():
     print("Pinged request recieved successfully!")
@@ -37,6 +37,8 @@ def ping():
     print("Pinged request recieved successfully!")
     return "pong from backend"
 
+
+## Weather Requests
 @scratch_client.request
 def weather_temp(city):
     print("Weather request recieved successfully!")
@@ -53,6 +55,72 @@ def weather_temp(city):
     print("Successfully fetched weather for " + city )
     return weather["temp"]
 
+
+## Cloud Accounts
+@scratch_client.request
+def make_account(username, password_hash):
+    print("Account creation request recieved successfully!")
+    if check_username(username):
+        print("Username already exists: " + username)
+        return False
+    else:
+        success = create_account(username, password_hash)
+        if success:
+            print("Account created successfully for username: " + username)
+            return True
+        else:
+            print("Account creation failed for username: " + username)
+            return False
+
+@turbowarp_client.request
+def make_account(username, password_hash):
+    print("Account creation request recieved successfully!")
+    if check_username(username):
+        print("Username already exists: " + username)
+        return False
+    else:
+        success = create_account(username, password_hash)
+        if success:
+            print("Account created successfully for username: " + username)
+            return True
+        else:
+            print("Account creation failed for username: " + username)
+            return False
+
+@scratch_client.request
+def verify_password(username, scratch_hash):
+    print("Password verification request recieved successfully!")
+    if not check_username(username):
+        print("Username does not exist: " + username)
+        return False
+    else:
+        is_valid = compare_hashes(username, scratch_hash)
+        if is_valid:
+            print("Password verified successfully for username: " + username)
+            return True
+        else:
+            print("Password verification failed for username: " + username)
+            return False
+
+@turbowarp_client.request
+def verify_password(username, scratch_hash):
+    print("Password verification request recieved successfully!")
+    if not check_username(username):
+        print("Username does not exist: " + username)
+        return False
+    else:
+        is_valid = compare_hashes(username, scratch_hash)
+        if is_valid:
+            print("Password verified successfully for username: " + username)
+            return True
+        else:
+            print("Password verification failed for username: " + username)
+            return False
+
+
+
+
+## Backend Start
 @scratch_client.event
 def on_ready():
     print("Backend handler is ready to receive requests!")
