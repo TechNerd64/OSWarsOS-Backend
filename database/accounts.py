@@ -1,20 +1,22 @@
+from genericpath import exists
+
 from database.database import get_connection
 from datetime import datetime
 
 def check_username(username):
-    connection = get_connection()
-    cursor = connection.cursor()
+    try:
+        connection = get_connection()
+        cursor = connection.cursor()
 
-    cursor.execute(
+        cursor.execute(
         "SELECT 1 FROM users WHERE username = ? LIMIT 1",
         (username,)
-    )
+       )
 
-    exists = cursor.fetchone() is not None
-
-    connection.close()
-
-    return exists
+        exists = cursor.fetchone() is not None
+        return exists
+    finally:
+        connection.close()
 
 def create_account(username, password_hash):
     connection = get_connection()
@@ -40,16 +42,32 @@ def create_account(username, password_hash):
         connection.close()
 
 def get_account(username):
+    try:
+        connection = get_connection()
+        cursor = connection.cursor()
+
+        cursor.execute(
+          "SELECT 1 FROM users WHERE username = ?",
+          (username,)
+        )
+
+        account = cursor.fetchone()
+        return account
+    finally:
+        connection.close()
+
+
+def get_password_hash(username):
     connection = get_connection()
-    cursor = connection.cursor()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            "SELECT password_hash FROM users WHERE username = ?",
+             (username,)
+        )
+        result = cursor.fetchone()
+        return result[0] if result else None
+    finally:
+        connection.close()
 
-    cursor.execute(
-        "SELECT * FROM users WHERE username = ?",
-        (username,)
-    )
-
-    account = cursor.fetchone()
-
-    connection.close()
-
-    return account
+        
