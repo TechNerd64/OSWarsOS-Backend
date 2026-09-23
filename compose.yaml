@@ -24,7 +24,10 @@ services:
       NLTK_DATA: /venv/nltk_data
       SCRATCH_USERNAME: ${SCRATCH_USERNAME}
       SCRATCH_SESSION_ID: ${SCRATCH_SESSION_ID}
-
+      
+    volumes:
+      - /home/hohnsmedia/docker/EvolvusOS/data:/app/data
+      
     # Resource limits
     mem_limit: 512m
     cpus: "1.0"
