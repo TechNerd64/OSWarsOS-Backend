@@ -7,3 +7,6 @@ wikipedia-api
 sumy
 nltk
 pathlib
+sqlite3
+datetime
+genericpath
