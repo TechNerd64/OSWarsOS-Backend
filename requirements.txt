@@ -10,3 +10,4 @@ pathlib
 sqlite3
 datetime
 genericpath
+scratchattach

@@ -29,8 +29,10 @@ WORKDIR /app
 # Copy the completed virtual environment
 COPY --from=builder /venv /venv
 
-# Copy EvolvusOS source code
-COPY backend/ ./backend/
+# Copy the EvolvusOS source code
+COPY apis/ ./apis/
+COPY moderation/ ./moderation/
+COPY main.py .
 
 # Use the virtual environment
 ENV PATH="/venv/bin:$PATH"
@@ -48,8 +50,8 @@ ENV PYTHONDONTWRITEBYTECODE=1
 RUN useradd --create-home --uid 1000 evolvus && \
     chown -R evolvus:evolvus /app
 
-# Run EvolvusOS as the non-root user
+# Run as the non-root user
 USER evolvus
 
 # Start EvolvusOS
-CMD ["python", "backend/main.py"]
+CMD ["python", "main.py"]

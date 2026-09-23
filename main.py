@@ -14,6 +14,7 @@ from database.accounts import create_account, get_account, compare_hashes, check
 
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
+project_id = os.environ["PROJECT_ID"]
 
 # ScratchAttach
 import scratchattach as sa

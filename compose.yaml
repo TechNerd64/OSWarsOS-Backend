@@ -13,11 +13,6 @@ services:
     stdin_open: true
     tty: true
 
-    # Portainer/Docker secrets
-    secrets:
-      - scratch_username
-      - scratch_session_id
-
     environment:
       TZ: America/Chicago
       PYTHONUNBUFFERED: "1"
@@ -28,6 +23,8 @@ services:
     volumes:
       - /home/hohnsmedia/docker/EvolvusOS/data:/app/data
       
+      PROJECT_ID: ${PROJECT_ID}
+
     # Resource limits
     mem_limit: 512m
     cpus: "1.0"
