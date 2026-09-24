@@ -3,6 +3,15 @@
 # General Imports
 import os
 
+# Cross-File Functions
+#WeatherAPI
+from apis.weather import get_weather
+#WikipediaAPI
+from apis.wiki import get_wiki
+# Database/Cloud Account Management
+from database.accounts import create_account, get_account, compare_hashes, check_username
+
+
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
 project_id = os.environ["PROJECT_ID"]
@@ -10,15 +19,15 @@ project_id = os.environ["PROJECT_ID"]
 # ScratchAttach
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
-# SCratch Client
-scratch_cloud = session.connect_cloud(project_id) ## Project ID of Test project
+# Scratch Client
+scratch_cloud = session.connect_cloud("1368120581") ## Project ID of Test project
 scratch_client = scratch_cloud.requests()
-#TuroboWarp Client
-turbowarp_cloud = session.connect_tw_cloud(project_id) ## Project ID of Test project
+#TurboWarp Client
+turbowarp_cloud = session.connect_tw_cloud("1368120581") ## Project ID of Test project
 turbowarp_client = turbowarp_cloud.requests()
 
 
-
+## Ping/Pong Requests
 @scratch_client.request
 def ping():
     print("Pinged request recieved successfully!")
@@ -29,6 +38,8 @@ def ping():
     print("Pinged request recieved successfully!")
     return "pong from backend"
 
+
+## Weather Requests
 @scratch_client.request
 def weather_temp(city):
     print("Weather request recieved successfully!")
@@ -61,6 +72,72 @@ def get_pfp(user, qual):
     print("Successfully fetched pfp for " + user + " with quality " qual)
     return pfp
 
+
+## Cloud Accounts
+@scratch_client.request
+def make_account(username, password_hash):
+    print("Account creation request recieved successfully!")
+    if check_username(username):
+        print("Username already exists: " + username)
+        return False
+    else:
+        success = create_account(username, password_hash)
+        if success:
+            print("Account created successfully for username: " + username)
+            return True
+        else:
+            print("Account creation failed for username: " + username)
+            return False
+
+@turbowarp_client.request
+def make_account(username, password_hash):
+    print("Account creation request recieved successfully!")
+    if check_username(username):
+        print("Username already exists: " + username)
+        return False
+    else:
+        success = create_account(username, password_hash)
+        if success:
+            print("Account created successfully for username: " + username)
+            return True
+        else:
+            print("Account creation failed for username: " + username)
+            return False
+
+@scratch_client.request
+def verify_password(username, scratch_hash):
+    print("Password verification request recieved successfully!")
+    if not check_username(username):
+        print("Username does not exist: " + username)
+        return False
+    else:
+        is_valid = compare_hashes(username, scratch_hash)
+        if is_valid:
+            print("Password verified successfully for username: " + username)
+            return True
+        else:
+            print("Password verification failed for username: " + username)
+            return False
+
+@turbowarp_client.request
+def verify_password(username, scratch_hash):
+    print("Password verification request recieved successfully!")
+    if not check_username(username):
+        print("Username does not exist: " + username)
+        return False
+    else:
+        is_valid = compare_hashes(username, scratch_hash)
+        if is_valid:
+            print("Password verified successfully for username: " + username)
+            return True
+        else:
+            print("Password verification failed for username: " + username)
+            return False
+
+
+
+
+## Backend Start
 @scratch_client.event
 def on_ready():
     print("Backend handler is ready to receive requests!")
@@ -72,12 +149,6 @@ def on_ready():
 scratch_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 turbowarp_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 
-#WeatherAPI
-from apis.weather import get_weather
-#WikipediaAPI
-from apis.wiki import get_wiki
-#PFPLoadingApi
-from apis.PFP_Loader import getPfp
 
 ## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
 ##weather = get_weather(city)

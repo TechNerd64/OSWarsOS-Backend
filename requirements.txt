@@ -7,6 +7,9 @@ wikipedia-api
 sumy
 nltk
 pathlib
+sqlite3
+datetime
+genericpath
 scratchattach
 requests
 io
