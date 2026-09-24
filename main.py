@@ -133,10 +133,6 @@ def on_ready():
 scratch_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 turbowarp_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 
-#WeatherAPI
-from apis.weather import get_weather
-#WikipediaAPI
-from apis.wiki import get_wiki
 
 ## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
 ##weather = get_weather(city)
