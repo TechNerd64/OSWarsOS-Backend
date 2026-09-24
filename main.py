@@ -56,6 +56,22 @@ def weather_temp(city):
     print("Successfully fetched weather for " + city )
     return weather["temp"]
 
+@scratch_client.request
+def get_pfp(user, qual):
+    print("PFP Request recieved successfully!")
+    print("Fetching pfp for " + user + " with quality " qual)
+    pfp = getPfp(user, qual)
+    print("Successfully fetched pfp for " + user + " with quality " qual)
+    return pfp
+
+@turbowarp_client.request
+def get_pfp(user, qual):
+    print("PFP Request recieved successfully!")
+    print("Fetching pfp for " + user + " with quality " qual)
+    pfp = getPfp(user, qual)
+    print("Successfully fetched pfp for " + user + " with quality " qual)
+    return pfp
+
 
 ## Cloud Accounts
 @scratch_client.request

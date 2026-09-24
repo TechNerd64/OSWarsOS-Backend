@@ -11,3 +11,6 @@ sqlite3
 datetime
 genericpath
 scratchattach
+requests
+io
+PIL
