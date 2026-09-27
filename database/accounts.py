@@ -47,12 +47,13 @@ def get_account(username):
         cursor = connection.cursor()
 
         cursor.execute(
-          "SELECT 1 FROM users WHERE username = ?",
-          (username,)
+            "SELECT * FROM users WHERE username = ?",
+            (username,)
         )
 
         account = cursor.fetchone()
         return account
+
     finally:
         connection.close()
 
@@ -74,4 +75,18 @@ def compare_hashes(username, scratch_hash):
         stored_hash = get_password_hash(username)
         return stored_hash == scratch_hash
 
-        
+def set_verified(username):
+    connection = get_connection()
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "UPDATE users SET verified = 1 WHERE username = ?",
+            (username,)
+        )
+
+        connection.commit()
+
+    finally:
+        connection.close()

@@ -4,7 +4,9 @@ DATABASE = "data/evolvus.db"
 
 
 def get_connection():
-    return sqlite3.connect(DATABASE)
+    connection = sqlite3.connect(DATABASE)
+    connection.row_factory = sqlite3.Row
+    return connection
 
 
 def initialize_database():
@@ -15,7 +17,8 @@ def initialize_database():
         CREATE TABLE IF NOT EXISTS users (
             username TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            verified TEXT DEFAULT 'false' NOT NULL
         )
     """)
 

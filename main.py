@@ -9,9 +9,10 @@ from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
 # Database/Cloud Account Management
-from database.accounts import create_account, get_account, compare_hashes, check_username
+from database.accounts import create_account, get_account, compare_hashes, check_username, set_verified
+verification_attempts = {} # Dictionary to store verification attempts for each username
 
-
+# Environment Variables
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
 main_project_id = os.environ["PROJECT_ID"]
@@ -135,6 +136,103 @@ def verify_password(username, scratch_hash):
             print("Password verification failed for username: " + username)
             return False
 
+@turbowarp_client.request
+def verify_user(username):
+    try:
+        user = session.connect_user(username)
+
+        verificator = user.verify_identity(
+            verification_project_id="AUTH_PROJECT_ID",
+            verification_code_length=6,
+        )
+
+        verification_attempts[username] = verificator
+
+        return f"{verificator.projecturl}|{verificator.code}"
+
+    except Exception as e:
+        print(f"Verification error: {e}")
+        return "verification_error"
+
+
+@scratch_client.request
+def check_verification(username):
+    try:
+        account = get_account(username)
+
+        if account is None:
+            return "account_not_found"
+
+        # Already verified, so don't run ScratchAttach verification
+        if account["verified"] == 1:
+            return "verified"
+
+        verificator = verification_attempts.get(username)
+
+        if verificator is None:
+            return "no_verification"
+
+        if verificator.check():
+            set_verified(username)
+
+            del verification_attempts[username]
+
+            return "verified"
+
+        return "not_verified"
+
+    except Exception as e:
+        print(f"Verification check error: {e}")
+        return "verification_error"
+
+@turbowarp_client.request
+def verify_user(username):
+    try:
+        user = session.connect_user(username)
+
+        verificator = user.verify_identity(
+            verification_project_id="AUTH_PROJECT_ID",
+            verification_code_length=6,
+        )
+
+        verification_attempts[username] = verificator
+
+        return f"{verificator.projecturl}|{verificator.code}"
+
+    except Exception as e:
+        print(f"Verification error: {e}")
+        return "verification_error"
+
+
+@turbowarp_client.request
+def check_verification(username):
+    try:
+        account = get_account(username)
+
+        if account is None:
+            return "account_not_found"
+
+        # Already verified, so don't run ScratchAttach verification
+        if account["verified"] == 1:
+            return "verified"
+
+        verificator = verification_attempts.get(username)
+
+        if verificator is None:
+            return "no_verification"
+
+        if verificator.check():
+            set_verified(username)
+
+            del verification_attempts[username]
+
+            return "verified"
+
+        return "not_verified"
+
+    except Exception as e:
+        print(f"Verification check error: {e}")
+        return "verification_error"
 
 
 
