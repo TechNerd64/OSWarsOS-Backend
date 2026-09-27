@@ -20,10 +20,10 @@ project_id = os.environ["PROJECT_ID"]
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
 # Scratch Client
-scratch_cloud = session.connect_cloud("1368120581") ## Project ID of Test project
+scratch_cloud = session.connect_cloud(project_id) ## Project ID of Test project
 scratch_client = scratch_cloud.requests()
 #TurboWarp Client
-turbowarp_cloud = session.connect_tw_cloud("1368120581") ## Project ID of Test project
+turbowarp_cloud = session.connect_tw_cloud(project_id) ## Project ID of Test project
 turbowarp_client = turbowarp_cloud.requests()
 
 
@@ -59,17 +59,17 @@ def weather_temp(city):
 @scratch_client.request
 def get_pfp(user, qual):
     print("PFP Request recieved successfully!")
-    print("Fetching pfp for " + user + " with quality " qual)
+    print("Fetching pfp for " + user + " with quality " + qual)
     pfp = getPfp(user, qual)
-    print("Successfully fetched pfp for " + user + " with quality " qual)
+    print("Successfully fetched pfp for " + user + " with quality " + qual)
     return pfp
 
 @turbowarp_client.request
 def get_pfp(user, qual):
     print("PFP Request recieved successfully!")
-    print("Fetching pfp for " + user + " with quality " qual)
+    print("Fetching pfp for " + user + " with quality " + qual)
     pfp = getPfp(user, qual)
-    print("Successfully fetched pfp for " + user + " with quality " qual)
+    print("Successfully fetched pfp for " + user + " with quality " + qual)
     return pfp
 
 
