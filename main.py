@@ -14,16 +14,17 @@ from database.accounts import create_account, get_account, compare_hashes, check
 
 session_id = os.environ["SCRATCH_SESSION_ID"]
 sa_username = os.environ["SCRATCH_USERNAME"]
-project_id = os.environ["PROJECT_ID"]
+main_project_id = os.environ["PROJECT_ID"]
+auth_project_id = os.environ["AUTH_PROJECT_ID"]
 
 # ScratchAttach
 import scratchattach as sa
 session = sa.login_by_id(session_id=session_id, username=sa_username)
 # Scratch Client
-scratch_cloud = session.connect_cloud(project_id) ## Project ID of Test project
+scratch_cloud = session.connect_cloud(main_project_id) ## Project ID of Test project
 scratch_client = scratch_cloud.requests()
 #TurboWarp Client
-turbowarp_cloud = session.connect_tw_cloud(project_id) ## Project ID of Test project
+turbowarp_cloud = session.connect_tw_cloud(main_project_id) ## Project ID of Test project
 turbowarp_client = turbowarp_cloud.requests()
 
 
