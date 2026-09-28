@@ -136,7 +136,7 @@ def verify_password(username, scratch_hash):
             print("Password verification failed for username: " + username)
             return False
 
-@turbowarp_client.request
+@scratch_client.request
 def verify_user(username):
     try:
         user = session.connect_user(username)
