@@ -8,6 +8,8 @@ import os
 from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
+# PFP-Loader
+from api.PFP_Loader import get_Pfp
 # Database/Cloud Account Management
 from database.accounts import create_account, get_account, compare_hashes, check_username, set_verified
 verification_attempts = {} # Dictionary to store verification attempts for each username
