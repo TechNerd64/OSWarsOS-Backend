@@ -1,6 +1,6 @@
 from genericpath import exists
 
-from database.database import get_connection
+from accounts.database import get_connection
 from datetime import datetime
 
 def check_username(username):

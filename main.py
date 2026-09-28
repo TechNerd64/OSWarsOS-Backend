@@ -9,9 +9,9 @@ from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
 # PFP-Loader
-from apis.PFP_Loader import getPfp
+from apis.pfp import getPfp
 # Database/Cloud Account Management
-from database.accounts import create_account, get_account, compare_hashes, check_username, set_verified
+from accounts.accounts import create_account, get_account, compare_hashes, check_username, set_verified
 verification_attempts = {} # Dictionary to store verification attempts for each username
 
 # Environment Variables

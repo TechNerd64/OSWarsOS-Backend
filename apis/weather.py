@@ -4,8 +4,11 @@
 import math
 
 import openmeteo_requests
+
+import pandas as pd
 import requests_cache
 from retry_requests import retry
+
 
 # Location Conversion
 from geopy.geocoders import Nominatim
