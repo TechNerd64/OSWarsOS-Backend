@@ -144,7 +144,7 @@ def verify_user(username):
         user = session.connect_user(username)
 
         verificator = user.verify_identity(
-            verification_project_id="AUTH_PROJECT_ID",
+            verification_project_id=auth_project_id,
             verification_code_length=6,
         )
 
@@ -193,7 +193,7 @@ def verify_user(username):
         user = session.connect_user(username)
 
         verificator = user.verify_identity(
-            verification_project_id="AUTH_PROJECT_ID",
+            verification_project_id=auth_project_id,
             verification_code_length=6,
         )
 
