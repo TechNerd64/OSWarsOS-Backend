@@ -1,7 +1,7 @@
 import requests
 from PIL import Image
 import io
-import scratchattatch as sa #For the sa.get_user
+import scratchattach as sa #For the sa.get_user
 
 def getPfp(argument1, argument2):
     try:
