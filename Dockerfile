@@ -31,6 +31,7 @@ COPY --from=builder /venv /venv
 
 # Copy the EvolvusOS source code
 COPY apis/ ./apis/
+COPY accounts/ ./accounts/
 COPY moderation/ ./moderation/
 COPY main.py .
 
