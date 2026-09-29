@@ -9,7 +9,7 @@ from apis.weather import get_weather
 #WikipediaAPI
 from apis.wiki import get_wiki
 # PFP-Loader
-from apis.pfp import getPfp
+from apis.pfp import getPfp as fetch_pfp
 # Database/Cloud Account Management
 from accounts.accounts import create_account, get_account, compare_hashes, check_username, set_verified
 verification_attempts = {} # Dictionary to store verification attempts for each username
@@ -64,7 +64,7 @@ def weather_temp(city):
 def getPfp(user, qual):
     print("PFP Request recieved successfully!")
     print("Fetching pfp for " + user + " with quality " + qual)
-    pfp = getPfp(user, qual)
+    pfp = fetch_pfp(user, qual)
     print("Successfully fetched pfp for " + user + " with quality " + qual)
     return pfp
 
@@ -72,7 +72,7 @@ def getPfp(user, qual):
 def getPfp(user, qual):
     print("PFP Request recieved successfully!")
     print("Fetching pfp for " + user + " with quality " + qual)
-    pfp = getPfp(user, qual)
+    pfp = fetch_pfp(user, qual)
     print("Successfully fetched pfp for " + user + " with quality " + qual)
     return pfp
 
