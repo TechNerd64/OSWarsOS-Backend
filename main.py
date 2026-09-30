@@ -109,13 +109,13 @@ def make_account(username, password_hash, save):
             return False
 
 @scratch_client.request
-def get_save(username):
+def get_savecode(username):
     print("Save code request recieved successfully!")
     return get_save(username)
         
 
 @turbowarp_client.request
-def get_save(username):
+def get_savecode(username):
     print("Save code request recieved successfully!")
     return get_save(username)
 
