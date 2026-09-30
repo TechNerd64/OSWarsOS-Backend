@@ -88,7 +88,7 @@ def make_account(username, password_hash, save):
         return False
     else:
         success = create_account(username, password_hash, save)
-        if success:
+        if success  == True:
             print("Account created successfully for username: " + username)
             return True
         else:
