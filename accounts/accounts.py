@@ -90,3 +90,16 @@ def set_verified(username):
 
     finally:
         connection.close()
+
+def get_save(username):
+    connection = get_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            "SELECT savecode FROM users WHERE username = ?",
+            (username,)
+        )
+        result = cursor.fetchone()
+        return result[0] if result else None
+    finally:
+        connection.close()

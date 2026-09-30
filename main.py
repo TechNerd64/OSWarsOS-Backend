@@ -11,7 +11,7 @@ from apis.wiki import get_wiki
 # PFP-Loader
 from apis.pfp import getPfp as fetch_pfp
 # Database/Cloud Account Management
-from accounts.accounts import create_account, get_account, compare_hashes, check_username, set_verified
+from accounts.accounts import create_account, get_account, compare_hashes, check_username, set_verified, get_save
 verification_attempts = {} # Dictionary to store verification attempts for each username
 
 # Environment Variables
@@ -107,6 +107,18 @@ def make_account(username, password_hash, save):
         else:
             print("Account creation failed for username: " + username)
             return False
+
+@scratch_client.request
+def get_save(username):
+    print("Save code request recieved successfully!")
+    return get_save(username)
+        
+
+@turbowarp_client.request
+def get_save(username):
+    print("Save code request recieved successfully!")
+    return get_save(username)
+
 
 @scratch_client.request
 def verify_password(username, scratch_hash):
