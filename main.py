@@ -79,13 +79,13 @@ def getPfp(user, qual):
 
 ## Cloud Accounts
 @scratch_client.request
-def make_account(username, password_hash):
+def make_account(username, password_hash, save):
     print("Account creation request recieved successfully!")
     if check_username(username):
         print("Username already exists: " + username)
         return False
     else:
-        success = create_account(username, password_hash)
+        success = create_account(username, password_hash, save)
         if success:
             print("Account created successfully for username: " + username)
             return True
@@ -94,13 +94,13 @@ def make_account(username, password_hash):
             return False
 
 @turbowarp_client.request
-def make_account(username, password_hash):
+def make_account(username, password_hash, save):
     print("Account creation request recieved successfully!")
     if check_username(username):
         print("Username already exists: " + username)
         return False
     else:
-        success = create_account(username, password_hash)
+        success = create_account(username, password_hash, save)
         if success:
             print("Account created successfully for username: " + username)
             return True
