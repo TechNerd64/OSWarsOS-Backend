@@ -17,6 +17,7 @@ def initialize_database():
         CREATE TABLE IF NOT EXISTS users (
             username TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL,
+            savecode TEXT NOT NULL,
             created_at TEXT NOT NULL,
             verified TEXT DEFAULT 'false' NOT NULL
         )
