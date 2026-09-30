@@ -18,7 +18,7 @@ def check_username(username):
     finally:
         connection.close()
 
-def create_account(username, password_hash):
+def create_account(username, password_hash, save):
     connection = get_connection()
     cursor = connection.cursor()
 
@@ -26,10 +26,10 @@ def create_account(username, password_hash):
         cursor.execute(
             """
             INSERT INTO users
-            (username, password_hash, created_at)
+            (username, password_hash, created_at, savecode)
             VALUES (?, ?, ?)
             """,
-            (username, password_hash, datetime.now().isoformat())
+            (username, password_hash, datetime.now().isoformat(), save)
         )
 
         connection.commit()
