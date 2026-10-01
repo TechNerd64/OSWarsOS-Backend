@@ -73,7 +73,6 @@ def getPfp(user, qual):
     print("PFP Request recieved successfully!")
     print("Fetching pfp for " + user + " with quality " + qual)
     pfp = fetch_pfp(user, qual)
-    print("Successfully fetched pfp for " + user + " with quality " + qual)
     return pfp
 
 
