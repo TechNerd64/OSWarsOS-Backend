@@ -13,6 +13,8 @@ from apis.pfp import getPfp as fetch_pfp
 # Database/Cloud Account Management
 from accounts.accounts import create_account, get_account, compare_hashes, check_username, set_verified, get_save
 verification_attempts = {} # Dictionary to store verification attempts for each username
+from accounts.database import initialize_database
+initialize_database()
 
 # Environment Variables
 session_id = os.environ["SCRATCH_SESSION_ID"]
@@ -85,7 +87,7 @@ def make_account(username, password_hash, save):
         return False
     else:
         success = create_account(username, password_hash, save)
-        if success:
+        if success  == True:
             print("Account created successfully for username: " + username)
             return True
         else:
@@ -108,13 +110,13 @@ def make_account(username, password_hash, save):
             return False
 
 @scratch_client.request
-def get_save(username):
+def get_savecode(username):
     print("Save code request recieved successfully!")
     return get_save(username)
         
 
 @turbowarp_client.request
-def get_save(username):
+def get_savecode(username):
     print("Save code request recieved successfully!")
     return get_save(username)
 

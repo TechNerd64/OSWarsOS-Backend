@@ -20,26 +20,24 @@ def check_username(username):
 
 def create_account(username, password_hash, save):
     connection = get_connection()
-    cursor = connection.cursor()
-
     try:
+        cursor = connection.cursor()
         cursor.execute(
             """
             INSERT INTO users
             (username, password_hash, created_at, savecode)
-            VALUES (?, ?, ?)
+            VALUES (?, ?, ?, ?)
             """,
             (username, password_hash, datetime.now().isoformat(), save)
         )
-
         connection.commit()
         return True
-
-    except Exception:
+    except Exception as e:
+        print(f"create_account error: {e}")
         return False
-
     finally:
         connection.close()
+
 
 def get_account(username):
     try:
