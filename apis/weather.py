@@ -21,7 +21,12 @@ openmeteo = openmeteo_requests.Client(session = retry_session)
 def get_weather(city):
     # API address:
     url = "https://api.open-meteo.com/v1/forecast"
-    
+
+	if not city or not city.strip():
+    return None
+
+  	city = city.strip()
+
     location = geolocator.geocode(city)
     # Sanity check :)
     if location is None:
