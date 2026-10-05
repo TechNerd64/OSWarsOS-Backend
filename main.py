@@ -249,6 +249,19 @@ def check_verification(username):
         print(f"Verification check error: {e}")
         return "verification_error"
 
+@scratch_client.request
+def fetch_wiki_summary(page, length):
+    print("Wiki summary request received successfully!")
+    summary = get_wiki(page, sentences=length)
+    print("Successfully fetched wiki summary for " + page)
+    return summary
+
+@turbowarp_client.request
+def fetch_wiki_summary(page, length):
+    print("Wiki summary request received successfully!")
+    summary = get_wiki(page, sentences=length)
+    print("Successfully fetched wiki summary for " + page)
+    return summary
 
 
 ## Backend Start
@@ -267,13 +280,3 @@ turbowarp_client.start(thread=True) # thread=True is an optional argument. It ma
 ## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
 ##weather = get_weather(city)
 
-## page = "User Input from scratchattach"  get_wiki(page, 3) returns a summary of the Wikipedia page for the given topic, with a maximum of 3 sentences. If the page is flagged due to disallowed categories, it returns "Flagged". If no page is found, it returns None.
-"""
-wiki_summary = get_wiki(page, 3)
-if wiki_summary is None:
-    print("No Wikipedia page found for the topic: " + page)
-elif wiki_summary == "Flagged":
-    print("The Wikipedia page for the topic: '" + page + "' is flagged due to disallowed categories.")
-else:
-    print(wiki_summary)
-"""
