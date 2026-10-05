@@ -22,10 +22,10 @@ def get_weather(city):
     # API address:
     url = "https://api.open-meteo.com/v1/forecast"
 
-	if not city or not city.strip():
-    return None
+    if not city or not city.strip():
+        return None
 
-  	city = city.strip()
+    city = city.strip()
 
     location = geolocator.geocode(city)
     # Sanity check :)
