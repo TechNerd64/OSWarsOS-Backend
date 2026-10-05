@@ -124,9 +124,12 @@ def get_savecode(username):
 @scratch_client.request
 def verify_password(username, scratch_hash):
     print("Password verification request recieved successfully!")
+    if username is None or scratch_hash is None:
+        print("Username or scratch_hash is Blank or Missing. Username: " + str(username) + ", scratch_hash: " + str(scratch_hash))
+        return "Error: Username or scratch_hash is Blank or Missing"
     if not check_username(username):
         print("Username does not exist: " + username)
-        return False
+        return "Error: Username does not exist"
     else:
         is_valid = compare_hashes(username, scratch_hash)
         if is_valid:
@@ -139,6 +142,9 @@ def verify_password(username, scratch_hash):
 @turbowarp_client.request
 def verify_password(username, scratch_hash):
     print("Password verification request recieved successfully!")
+    if username is None or scratch_hash is None:
+        print("Username or scratch_hash is Blank or Missing. Username: " + str(username) + ", scratch_hash: " + str(scratch_hash))
+        return False
     if not check_username(username):
         print("Username does not exist: " + username)
         return False
