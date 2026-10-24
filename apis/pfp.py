@@ -4,7 +4,7 @@ import io
 import scratchattach as sa #For the sa.get_user
 
 def getPfp(username, quality):
-    if sa.user_exists(username):
+    if sa.does_exist(username):
         try:
             qual = int(quality)
             user = sa.get_user(username)
