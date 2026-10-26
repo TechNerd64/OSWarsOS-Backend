@@ -27,7 +27,7 @@ def get_wiki(topic, sentences=3):
         return None
 
     if is_disambiguation(page):
-        return "Disambiguation page. Please provide a more specific topic."
+        return "Disambiguation page."
 
     if not category_check(page):
         return "Flagged"
