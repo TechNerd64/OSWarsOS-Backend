@@ -7,6 +7,7 @@ import openmeteo_requests
 
 import requests_cache
 from retry_requests import retry
+from numpy import array
 
 
 # Location Conversion
@@ -37,23 +38,36 @@ def get_weather(city):
     params = {
 	"latitude": location.latitude,
 	"longitude": location.longitude,
-	"current": ["temperature_2m", "precipitation", "weather_code"],
+	"current": ["temperature_2m", "weather_code"],
+    "hourly": ["temperature_2m", "weather_code"],
+    "forecast_hours": 24,
 	"timezone": "auto",
 	"wind_speed_unit": "mph",
 	"temperature_unit": "fahrenheit",
 	"precipitation_unit": "inch",
     }
     responses = openmeteo.weather_api(url, params = params)
-
     response = responses[0]
-    
+
+    ## Current Weather
     current = response.Current()
     current_temperature_2m = math.ceil(current.Variables(0).Value())
-    current_precipitation = current.Variables(1).Value()
+    current_weather_code = int(current.Variables(1).Value())
 
+    ## Hourly Weather
+    hourly = response.Hourly()
+    hourly_temperatures = hourly.Variables(0).ValuesAsNumpy()
+    hourly_weather_code = hourly.Variables(1).ValuesAsNumpy()
+    # Convert to list for easier handling
+    hourly_temps = [
+        math.ceil(float(temp)) for temp in hourly_temperatures
+    ]
+    hourly_weather_codes = [int(code) for code in hourly_weather_code]
 
-    return {
-    "address": location.address,
-    "temp": current_temperature_2m,
-    "precip": current_precipitation,
-    }
+    packet = "§".join([
+    str(current_temperature_2m),
+    str(current_weather_code),
+    ",".join(map(str, hourly_temps)),
+    ",".join(map(str, hourly_weather_codes))
+    ])
+    return {packet}

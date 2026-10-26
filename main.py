@@ -47,21 +47,23 @@ def ping():
 
 ## Weather Requests
 @scratch_client.request
-def weather_temp(city):
+def fetch_weather(city):
     print("Weather request recieved successfully!")
     print("Fetching weather for " + city)
     weather = get_weather(city)
     print("Successfully fetched weather for " + city )
-    return weather["temp"]
+    return weather
 
 @turbowarp_client.request
-def weather_temp(city):
+def fetch_weather(city):
     print("Weather request recieved successfully!")
     print("Fetching weather for " + city)
     weather = get_weather(city)
     print("Successfully fetched weather for " + city )
-    return weather["temp"]
+    return weather
 
+
+## PFP Requests
 @scratch_client.request
 def getPfp(user, qual):
     print("PFP Request recieved successfully!")
