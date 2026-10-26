@@ -64,7 +64,7 @@ def get_weather(city):
     ]
     hourly_weather_codes = [int(code) for code in hourly_weather_code]
 
-    packet = "§".join([
+    packet = "/".join([
     str(current_temperature_2m),
     str(current_weather_code),
     ",".join(map(str, hourly_temps)),
