@@ -1,35 +1,49 @@
+
 from pathlib import Path
 
-# Find allowlist.txt
-CURRENT_DIR = Path(__file__).parent
+MODERATION_DIR = Path(__file__).parent
 
-def load_allowlist():
-    allowed = set()
-
-    allowlist_file = CURRENT_DIR / "allowlist.txt"
-    if not allowlist_file.exists():
-        raise FileNotFoundError(f"Allowlist file not found: {allowlist_file}")
-    
-    with open(allowlist_file, "r", encoding="utf-8") as file:
-        for line in file:
-            line = line.strip().lower()
-            if line and not line.startswith("#" or ""):
-                continue
-
-            allowed.add(line)
-
-    return allowed
+BLOCKLIST_FILE = MODERATION_DIR / "blocklist.txt"
+ALLOWLIST_FILE = MODERATION_DIR / "allowlist.txt"
 
 
-# Load the allowlist once when the program starts
-ALLOWED_CATEGORIES = load_allowlist()
+def load_categories(filepath):
+    """Load and normalize categories from a text file."""
+
+    with open(filepath, "r", encoding="utf-8") as file:
+        return [
+            line.strip().lower().replace("_", " ")
+            for line in file
+            if line.strip() and not line.strip().startswith("#")
+        ]
+
+
+BLOCKLIST = load_categories(BLOCKLIST_FILE)
+ALLOWLIST = load_categories(ALLOWLIST_FILE)
 
 def category_check(page):
-    for category in page.categories.keys():
-        category = category.lower()
+    ## Check if page category is allowed or blocked
+    categories = [
+        str(category.title)
+        .lower()
+        .replace("category:", "")
+        .replace("_", " ")
+        .strip()
+        for category in page.categories.values()
+    ]
 
-        for allowed in ALLOWED_CATEGORIES:
-              if allowed in category:
+    # blocklist check
+    for category in categories:
+        for blocked in BLOCKLIST:
+            if blocked in category:
+                return False
+
+    # allowlist check
+    for category in categories:
+        for allowed in ALLOWLIST:
+            if allowed in category:
                 return True
 
+    # DENY is not found in allowlist, and ALLOW is not found in blocklist, so return False
     return False
+
