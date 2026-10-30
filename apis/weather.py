@@ -70,4 +70,4 @@ def get_weather(city):
     ",".join(map(str, hourly_temps)),
     ",".join(map(str, hourly_weather_codes))
     ])
-    return {packet}
+    return packet
