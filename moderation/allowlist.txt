@@ -3,7 +3,48 @@ Sports
 Geography
 History
 Religion
-Technology
+
+#Technology
+Nanotechnology
+Biotechnology
+Energy technology
+Renewable energy
+Nuclear technology
+Medical technology
+Optical technology
+Aerospace engineering
+Space technology
+Scientific instrumentation
+Technology forecasting
+Computing
+Computer science
+Computer engineering
+Computer architecture
+Operating systems
+Software
+Software engineering
+Application software
+Free software
+Programming
+Programming languages
+Information technology
+Information systems
+Information science
+Data
+Databases
+Embedded systems
+Real-time computing
+Artificial intelligence
+Computer graphics
+Human–computer interaction
+Platforms
+Transportation technology
+Automotive engineering
+Railway technology
+Aviation technology
+Navigation systems
+Infrastructure
+Cartography
 
 # Math-Specific
 Mathematics
