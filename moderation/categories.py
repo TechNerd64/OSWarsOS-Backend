@@ -12,11 +12,7 @@ def load_allowlist():
     
     with open(allowlist_file, "r", encoding="utf-8") as file:
         for line in file:
-
-            # Remove newlines and convert to lowercase
             line = line.strip().lower()
-
-            # Skip empty lines and comments
             if line and not line.startswith("#" or ""):
                 continue
 
@@ -30,11 +26,6 @@ ALLOWED_CATEGORIES = load_allowlist()
 
 def category_check(page):
     for category in page.categories.keys():
-
-        """
-        Returns "True" if category is on the allowlist, otherwise returns "False"
-        """
-
         category = category.lower()
 
         for allowed in ALLOWED_CATEGORIES:
