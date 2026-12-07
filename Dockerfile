@@ -29,7 +29,7 @@ WORKDIR /app
 # Copy the completed virtual environment
 COPY --from=builder /venv /venv
 
-# Copy the EvolvusOS source code
+# Copy the OSWarsOS source code
 COPY apis/ ./apis/
 COPY accounts/ ./accounts/
 COPY moderation/ ./moderation/
@@ -48,11 +48,11 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 
 # Create an unprivileged user
-RUN useradd --create-home --uid 1000 evolvus && \
-    chown -R evolvus:evolvus /app
+RUN useradd --create-home --uid 1000 oswarsos && \
+    chown -R oswars:oswarsos /app
 
 # Run as the non-root user
-USER evolvus
+USER oswars
 
 # Start EvolvusOS
 CMD ["python", "main.py"]

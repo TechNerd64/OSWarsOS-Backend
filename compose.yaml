@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
 
-    container_name: evolvusos
+    container_name: oswarsos-backend
 
     # Automatically restart if the backend crashes
     restart: unless-stopped
@@ -23,7 +23,7 @@ services:
       PROJECT_ID: ${PROJECT_ID}
       
     volumes:
-      - /home/hohnsmedia/docker/EvolvusOS/data:/app/data
+      - /home/hohnsmedia/docker/OSWarsOS/data:/app/data
       
 
     # Resource limits
