@@ -6,6 +6,8 @@ import os
 # Cross-File Functions
 #WeatherAPI
 from apis.weather import get_weather
+
+'''
 #WikipediaAPI
 from apis.wiki import get_wiki
 # PFP-Loader
@@ -15,6 +17,7 @@ from accounts.accounts import create_account, get_account, compare_hashes, check
 verification_attempts = {} # Dictionary to store verification attempts for each username
 from accounts.database import initialize_database
 initialize_database()
+'''
 
 # Environment Variables
 session_id = os.environ["SCRATCH_SESSION_ID"]
@@ -62,7 +65,7 @@ def fetch_weather(city):
     print("Successfully fetched weather for " + city )
     return weather
 
-
+'''
 ## PFP Requests
 @scratch_client.request
 def getPfp(user, qual):
@@ -270,7 +273,7 @@ def fetch_wiki_summary(page, length):
     summary = get_wiki(page, sentences=length)
     print("Successfully fetched wiki summary for " + page)
     return summary
-
+'''
 
 ## Backend Start
 @scratch_client.event
@@ -283,8 +286,4 @@ def on_ready():
 
 scratch_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
 turbowarp_client.start(thread=True) # thread=True is an optional argument. It makes the cloud requests handler run in a thread
-
-
-## city = "User Input from scratchattach" dictionary with keys: address, temp, precip
-##weather = get_weather(city)
 
