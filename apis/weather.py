@@ -18,8 +18,9 @@ geolocator = Nominatim(user_agent="evolvusos_weather_backend")
 cache_session = requests_cache.CachedSession('.cache', expire_after = 3600)
 retry_session = retry(cache_session, retries = 5, backoff_factor = 0.2)
 openmeteo = openmeteo_requests.Client(session = retry_session)
+temp_scale = "fahrenheit"
 
-def get_weather(city):
+def get_weather(city, scale):
     # API address:
     url = "https://api.open-meteo.com/v1/forecast"
 
@@ -32,6 +33,13 @@ def get_weather(city):
     # Sanity check :)
     if location is None:
         return None
+    if scale == "f":
+        temp_scale = "fahrenheit"
+    elif scale == "c":
+        temp_scale = "celsius"
+    else: 
+        print("Invalid Scale argument given!")
+        return "scale error"
 
     # Make sure all required weather variables are listed here
     # The order of variables in hourly or daily is important to assign them correctly below
@@ -43,7 +51,7 @@ def get_weather(city):
     "forecast_hours": 24,
 	"timezone": "auto",
 	"wind_speed_unit": "mph",
-	"temperature_unit": "fahrenheit",
+	"temperature_unit": temp_scale,
 	"precipitation_unit": "inch",
     }
     responses = openmeteo.weather_api(url, params = params)
