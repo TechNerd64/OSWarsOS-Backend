@@ -1,6 +1,6 @@
 ## (Main Branch) Overview
 
-EvolvusOS-26-Backend is the core backend service for EvolvusOS 26, providing a modular foundation built for data collection, processing, and integrations.
+OSWarsOS-Backend is the core backend service for EvolvusOS 26, providing a modular foundation built for data collection, processing, and integrations.
 
 ## info
 
